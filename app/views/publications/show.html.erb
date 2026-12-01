@@ -4,7 +4,7 @@
 
   <% if @optional_extras.geographic_areas.any? %>
     <div class="highlight highlight-warning">
-      This work is geographically covers: <%= geographic_area_links_from_array(@optional_extras.geographic_areas) %>
+      This work geographically covers: <%= geographic_area_links_from_array(@optional_extras.geographic_areas) %>
     </div>
   <% end %>
   <% if  @optional_extras.superseded_by.any? %>
