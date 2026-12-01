@@ -127,6 +127,7 @@ module Datagraphs
                COLLECT_LIST (DISTINCT pe2.updatedAt) AS updated_at,
                rs.shortName AS short_research_service_name,
                rs.id AS research_service_id,
+               COLLECT_LIST(DISTINCT cont.isPublic) AS is_public,
                COLLECT_LIST(DISTINCT ct.label) AS contribution_type,
                COLLECT_LIST(DISTINCT person.id) AS contributor_ids,
                COLLECT_LIST(DISTINCT person.displayName) AS contributor_names
@@ -158,6 +159,7 @@ module Datagraphs
                COLLECT_LIST (DISTINCT pe2.updatedAt) AS updated_at,
                rs.shortName AS short_research_service_name,
                rs.id AS research_service_id,
+               COLLECT_LIST(DISTINCT cont.isPublic) AS is_public,
                COLLECT_LIST(DISTINCT ct.label) AS contribution_type,
                COLLECT_LIST(DISTINCT person.id) AS contributor_ids,
                COLLECT_LIST(DISTINCT person.displayName) AS contributor_names
