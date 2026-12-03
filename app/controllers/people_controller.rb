@@ -33,6 +33,16 @@ class PeopleController < AuthenticatedController
 
     @publications = get_person_and_publications.all(person_id: person_id, skip: @pagy.offset, limit: @pagy.limit)
 
+    @rss_url = publications_person_url(person_id, format: :rss)
+
+    respond_to do |format|
+      format.html
+      format.rss do
+        @rss_description = "Latest research briefings for a specialist"
+        render 'publications/publications'
+      end
+    end
+
     @crumb << { label: MAIN_PAGE_TITLE, url: people_path }
     @crumb << { label: @person.name, url: person_path(person_id) }
     @crumb << { label: "Publications", url: nil }
