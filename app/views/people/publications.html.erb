@@ -8,6 +8,9 @@
 
 <%= render 'people/tab_nav', person: @person do %>
   <% if @publications.any? %>
+
+    <%= render 'library_design/feeds/feeds' %>
+
     <p>Total published publications: <%= @total_count %></p>
     <% if @total_count > @publications.count %>
       <%== @pagy.series_nav(:bootstrap) %>

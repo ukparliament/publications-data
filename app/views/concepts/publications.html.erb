@@ -1,5 +1,7 @@
 <%= render 'common_concept_info', concept: @concept %>
 
 <%= render 'tab_navigation', labelled_by: :publications, concept: @concept do %>
+  <%= render 'library_design/feeds/feeds' %>
+
   <%= render 'publications/table', publications: @publications, pagy: @pagy, total_count: @total_count %>
 <% end %>

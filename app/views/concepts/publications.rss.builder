@@ -1,7 +1,7 @@
 xml.rss(version: '2.0', 'xmlns:atom': 'http://www.w3.org/2005/Atom' ) do
 	xml.channel do
-		xml.title           'Publications'
-		xml.description     "Updates whenever there's a new publication."
+		xml.title           'Research briefings'
+		xml.description     @rss_Description
 		xml.link            publications_concept_url(@concept.id)
 		xml.copyright       'https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/'
 		xml.language        'en-uk'

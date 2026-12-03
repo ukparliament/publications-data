@@ -63,6 +63,8 @@ class ConceptsController < AuthenticatedController
     )
 
     @page_title =  @concept.label
+    @rss_description = "Latest research briefings for a subject"
+    @rss_url = publications_concept_url(@concept.id, format: :rss)
 
     @crumb << { label: MAIN_PAGE_TITLE, url: concepts_path }
     @crumb << { label: @page_title, url: concept_path(concept_id) }
