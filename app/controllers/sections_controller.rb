@@ -27,6 +27,16 @@ class SectionsController < AuthenticatedController
 
     @page_title =  @section.name
 
+    @rss_url = publications_section_url(section_id, format: :rss)
+
+    respond_to do |format|
+      format.html
+      format.rss do
+        @rss_description = "Latest research briefings for a section"
+        render 'publications/publications'
+      end
+    end
+
     @crumb << { label: MAIN_PAGE_TITLE, url: sections_path }
     @crumb << { label: @page_title, url: section_path(section_id) }
     @crumb << { label: "Publications", url: nil }
