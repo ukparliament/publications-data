@@ -2,6 +2,8 @@
 <%# locals: (path_helper: :publication_path, publications:, pagy:, total_count:, people: 'contributors') %>
 
 <% if publications.any? %>
+  <%= render 'library_design/feeds/feeds' %>
+
   <p>Total publications: <%= total_count %></p>
   <%== pagy.series_nav(:bootstrap) if total_count > pagy.limit %>
    <table class="table table-bordered">

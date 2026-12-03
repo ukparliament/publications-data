@@ -13,6 +13,16 @@ class PublicationsController < AuthenticatedController
 
     @publications = get_publications.all(skip: @pagy.offset, limit: @pagy.limit)
 
+    @rss_url = publications_url
+
+    respond_to do |format|
+      format.html
+      format.rss do
+        @rss_description = "Latest research briefings"
+        render 'publications/publications'
+      end
+    end
+
     @crumb << { label: MAIN_PAGE_TITLE, url: publications_path }
     @crumb << { label: 'Published', url: nil }
 

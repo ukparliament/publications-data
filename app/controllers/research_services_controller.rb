@@ -33,6 +33,16 @@ class ResearchServicesController < AuthenticatedController
 
     @page_title =  @research_service.name
 
+    @rss_url = publications_research_service_url(research_service_id, format: :rss)
+
+    respond_to do |format|
+      format.html
+      format.rss do
+        @rss_description = "Latest research briefings for a research service"
+        render 'publications/publications'
+      end
+    end
+
     @crumb << { label: 'Research services', url: research_services_path }
     @crumb << { label: @page_title, url: research_service_path(research_service_id) }
     @crumb << { label: 'Publications', url: nil }
