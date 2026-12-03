@@ -28,8 +28,15 @@ class CollectionsController < AuthenticatedController
       limit: @pagy.limit
     )
 
-    @rss_description = "Latest research briefings for a collection"
     @rss_url = collection_url(collection_id, format: :rss)
+
+    respond_to do |format|
+      format.html
+      format.rss do
+        @rss_description = "Latest research briefings for a collection"
+        render 'publications/publications'
+      end
+    end
 
     @page_title = @collection.name
 

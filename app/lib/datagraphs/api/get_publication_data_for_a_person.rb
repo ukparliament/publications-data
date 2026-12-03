@@ -9,17 +9,18 @@ module Datagraphs
           WHERE p.id='%{person_id}' AND pes.label='Published'
           RETURN
             collect(c.ordinality) AS ordinality,
-            c.isPublic AS is_public,
-            pe.publishedAt AS published_at,
-            pw.title AS title,
-            pw.id AS id,
-            pes.label AS status,
-            collect(ct.label) AS contribution_type,
-            pw.reference AS ref,
-            pw.publishedBy AS published_by,
-            pe.createdAt AS created_at,
-            pe.updatedAt AS updated_at,
-            pe.number AS version_number
+            c.isPublic            AS is_public,
+            pe.publishedAt        AS published_at,
+            pw.title              AS title,
+            pw.id                 AS id,
+            pw.id                 AS publication_work_id,
+            pes.label             AS status,
+            collect(ct.label)     AS contribution_type,
+            pw.reference          AS ref,
+            pw.publishedBy        AS published_by,
+            pe.createdAt          AS created_at,
+            pe.updatedAt          AS updated_at,
+            pe.number             AS version_number
           ORDER BY published_at desc, title asc
           SKIP %{skip}
           LIMIT %{limit}

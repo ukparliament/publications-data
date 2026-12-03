@@ -20,9 +20,15 @@ class GeographicAreasController < AuthenticatedController
     @publications = Datagraphs::Api::GetPublications.new.for_a_geographic_area(geographic_area_id: area_id, skip: @pagy.offset, limit: @pagy.limit)
 
     @page_title =  @geographic_area.label
-
-    @rss_description = "Latest research briefings for a geographic area"
     @rss_url = geographic_area_url(area_id, format: :rss)
+
+    respond_to do |format|
+      format.html
+      format.rss do
+        @rss_description = "Latest research briefings for a geographic area"
+        render 'publications/publications'
+      end
+    end
 
     @crumb << { label: MAIN_PAGE_TITLE, url: geographic_areas_path }
     @crumb << { label: @page_title, url: nil }
