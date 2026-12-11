@@ -2,10 +2,8 @@
   <p>Lead publication work: <%= link_to @collection.lead_publication_work_name, publication_path(@collection.lead_publication_work_id) %></p>
 <% end %>
 
-<% if @publication_works.any? %>
-  <%= render 'library_design/feeds/feeds' %>
-
-  <%= render 'publications/table', publications: @publication_works, pagy: @pagy, total_count: @total_count %>
+<% if @publications.any? %>
+  <%= render 'publications/table', publications: @publications, pagy: @pagy, total_count: @total_count %>
 <% else %>
   <h2>No publications</h2>
 <% end %>
