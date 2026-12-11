@@ -21,7 +21,7 @@ class CollectionsController < AuthenticatedController
 
     @pagy, _ = pagy(:offset, [], count: @total_count, page: params[:page], limit: 25)
 
-    @publication_works = get_publications.for_a_collection(
+    @publications = get_publications.for_a_collection(
       collection_id: collection_id,
       lead_publication_work_id: @collection.lead_publication_work_id,
       skip: @pagy.offset,
