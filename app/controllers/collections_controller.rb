@@ -14,6 +14,7 @@ class CollectionsController < AuthenticatedController
     collection_id = params[:id]
 
     @collection = Datagraphs::Api::GetCollection.new.details(collection_id: collection_id)
+    @description = Datagraphs::Api::GetCollectionDetails.new.for(collection_id: collection_id)[:description]
 
     get_publications = Datagraphs::Api::GetPublications.new
 

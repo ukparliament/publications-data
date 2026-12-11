@@ -1,6 +1,12 @@
 <% if @collection.lead_publication_work_id %>
   <p>Lead publication work: <%= link_to @collection.lead_publication_work_name, publication_path(@collection.lead_publication_work_id) %></p>
 <% end %>
+<% if @collection.strapline %>
+  <p><i><%= @collection.strapline %></i></p>
+<% end %>
+<% if @description %>
+  <p><%= sanitize @description %></p>
+<% end %>
 
 <% if @publications.any? %>
   <%= render 'publications/table', publications: @publications, pagy: @pagy, total_count: @total_count %>
