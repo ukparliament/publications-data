@@ -6,9 +6,10 @@ module Datagraphs
         MATCH (c:Collection)
         OPTIONAL MATCH (c)-[r2:hasLeadMember]->(leadPublicationWork:PublicationWork)
         WHERE c.id='%{collection_id}'
-        RETURN c.name AS name,
-               leadPublicationWork.id AS lead_publication_work_id,
-               leadPublicationWork.title AS lead_publication_work_name
+        RETURN c.name                     AS name,
+               c.strapline                AS strapline,
+               leadPublicationWork.id     AS lead_publication_work_id,
+               leadPublicationWork.title  AS lead_publication_work_name
       Q
 
       def details(collection_id: 'urn:publications-data:Collection:1')
